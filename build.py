@@ -77,6 +77,34 @@ SOURCES = [
         "feeds": ["https://www.goodgoodgood.co/feed"],
         "weight": 0.95,
     },
+    {
+        "key": "thebetterindia",
+        "name": "The Better India",
+        "home": "https://www.thebetterindia.com/",
+        "feeds": ["https://www.thebetterindia.com/feed/"],
+        "weight": 0.95,
+    },
+    {
+        "key": "nicenews",
+        "name": "Nice News",
+        "home": "https://www.nicenews.com/",
+        "feeds": ["https://www.nicenews.com/feed/"],
+        "weight": 0.95,
+    },
+    {
+        "key": "happyeconews",
+        "name": "Happy Eco News",
+        "home": "https://happyeconews.com/",
+        "feeds": ["https://happyeconews.com/feed/"],
+        "weight": 0.95,
+    },
+    {
+        "key": "goodnewspilipinas",
+        "name": "Good News Pilipinas",
+        "home": "https://goodnewspilipinas.com/",
+        "feeds": ["https://goodnewspilipinas.com/feed/"],
+        "weight": 0.90,
+    },
 ]
 
 # --------------------------------------------------------------------------
@@ -416,12 +444,12 @@ def story_page(s: dict, meta: dict) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(s['title'])} · Good Signal</title>
 <meta name="description" content="{esc(s['summary'][:200])}">
-<link rel="canonical" href="https://jonny898989.github.io/good-signal/story/{esc(s['id'])}.html">
+<link rel="canonical" href="https://jonny898989.github.io/good-signal-world/story/{esc(s['id'])}.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{esc(s['title'])}">
 <meta property="og:description" content="{esc(s['summary'][:200])}">
 <meta property="og:image" content="{esc(img)}">
-<meta property="og:url" content="https://jonny898989.github.io/good-signal/story/{esc(s['id'])}.html">
+<meta property="og:url" content="https://jonny898989.github.io/good-signal-world/story/{esc(s['id'])}.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
 </head>
@@ -470,12 +498,12 @@ def write_site(stories: list[dict], meta: dict) -> None:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Good Signal — only good news, from real sources</title>
 <meta name="description" content="A self-refreshing feed of verified good news from around the world. Every story links to its original source. Refreshed automatically every 3 hours.">
-<link rel="canonical" href="https://jonny898989.github.io/good-signal/">
+<link rel="canonical" href="https://jonny898989.github.io/good-signal-world/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Good Signal — only good news, from real sources">
 <meta property="og:description" content="A self-refreshing feed of verified good news. Every story links to its original source. Built for poidh bounty #{BOUNTY_ID}.">
-<meta property="og:image" content="https://jonny898989.github.io/good-signal/assets/og.png">
-<meta property="og:url" content="https://jonny898989.github.io/good-signal/">
+<meta property="og:image" content="https://jonny898989.github.io/good-signal-world/assets/og.png">
+<meta property="og:url" content="https://jonny898989.github.io/good-signal-world/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%2316a34a'/></svg>">
 <link rel="stylesheet" href="./style.css">
@@ -492,7 +520,7 @@ def write_site(stories: list[dict], meta: dict) -> None:
 
 <section class="hero">
   <h1>Only the good news.<br><span>Every story, a real source.</span></h1>
-  <p class="sub">A feed that makes you feel better about the world — and can prove it. Headlines, pictures and links come straight from five hand-picked positive-news desks. No account, no tracking, no engagement bait.</p>
+  <p class="sub">A feed that makes you feel better about the world — and can prove it. Headlines, pictures and links come straight from nine hand-picked positive-news desks on four continents. No account, no tracking, no engagement bait.</p>
   <p class="live"><span class="pulse"></span> Last refresh: <strong>{esc(built)}</strong> · {meta['kept_count']} stories from {len(SOURCES)} allow-listed sources · next refresh in ≤ 3 h</p>
 </section>
 
@@ -510,7 +538,7 @@ def write_site(stories: list[dict], meta: dict) -> None:
 <section id="how" class="how">
   <h2>How this feed stays honest</h2>
   <div class="cols">
-    <div><h3>1 · Curated sources</h3><p>Only five staffed positive-news desks are allow-listed (Good News Network, Reasons to Be Cheerful, The Optimist Daily, Upworthy, Good Good Good). A story can only enter through one of their feeds.</p></div>
+    <div><h3>1 · Curated sources</h3><p>Only nine staffed positive-news desks on four continents are allow-listed (Good News Network, Reasons to Be Cheerful, The Optimist Daily, Upworthy, Good Good Good, The Better India, Nice News, Happy Eco News, Good News Pilipinas). A story can only enter through one of their feeds.</p></div>
     <div><h3>2 · Bait filter</h3><p>Headlines with “you won’t believe”, “shocking”, “slams”, “destroys” and other engagement bait are dropped automatically before anything is shown.</p></div>
     <div><h3>3 · No duplicates</h3><p>The same story from two desks is shown once (Jaccard similarity on headline words). This run dropped {meta['dropped']['duplicate']} duplicates and {meta['dropped']['bait']} bait headlines out of {meta['raw_count']} items.</p></div>
     <div><h3>4 · Nothing invented</h3><p>Headline, summary, image and link are copied from the publisher’s feed. Every card links to the original article and shows the source and publish time.</p></div>
@@ -527,14 +555,14 @@ def write_site(stories: list[dict], meta: dict) -> None:
 </html>"""
     (OUT / "index.html").write_text(index, encoding="utf-8")
     # sitemap
-    urls = ["https://jonny898989.github.io/good-signal/"] + [f"https://jonny898989.github.io/good-signal/story/{s['id']}.html" for s in stories]
+    urls = ["https://jonny898989.github.io/good-signal-world/"] + [f"https://jonny898989.github.io/good-signal-world/story/{s['id']}.html" for s in stories]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
         sm.append(f"  <url><loc>{u}</loc></url>")
     sm.append("</urlset>")
     (OUT / "sitemap.xml").write_text("\n".join(sm), encoding="utf-8")
     # robots
-    (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://jonny898989.github.io/good-signal/sitemap.xml\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://jonny898989.github.io/good-signal-world/sitemap.xml\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 {
- "built_at": "2026-12-23T14:03:41+00:00",
- "built_ts": 1798034621,
+ "built_at": "2026-12-27T20:16:26+00:00",
+ "built_ts": 1798402586,
  "sources": [
   {
    "key": "goodnewsnetwork",
@@ -26,13 +26,33 @@
    "key": "goodgoodgood",
    "name": "Good Good Good",
    "home": "https://www.goodgoodgood.co/"
+  },
+  {
+   "key": "thebetterindia",
+   "name": "The Better India",
+   "home": "https://www.thebetterindia.com/"
+  },
+  {
+   "key": "nicenews",
+   "name": "Nice News",
+   "home": "https://www.nicenews.com/"
+  },
+  {
+   "key": "happyeconews",
+   "name": "Happy Eco News",
+   "home": "https://happyeconews.com/"
+  },
+  {
+   "key": "goodnewspilipinas",
+   "name": "Good News Pilipinas",
+   "home": "https://goodnewspilipinas.com/"
   }
  ],
- "raw_count": 180,
+ "raw_count": 270,
  "kept_count": 80,
  "dropped": {
-  "bait": 1,
-  "duplicate": 8
+  "bait": 0,
+  "duplicate": 10
  },
  "errors": [],
  "bounty": {
