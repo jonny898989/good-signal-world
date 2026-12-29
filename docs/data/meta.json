@@ -1,6 +1,6 @@
 {
- "built_at": "2026-12-29T07:02:09+00:00",
- "built_ts": 1798527729,
+ "built_at": "2026-12-29T17:14:40+00:00",
+ "built_ts": 1798564480,
  "sources": [
   {
    "key": "goodnewsnetwork",
@@ -48,19 +48,13 @@
    "home": "https://goodnewspilipinas.com/"
   }
  ],
- "raw_count": 250,
+ "raw_count": 270,
  "kept_count": 80,
  "dropped": {
   "bait": 0,
-  "duplicate": 10
+  "duplicate": 9
  },
- "errors": [
-  {
-   "source": "happyeconews",
-   "feed": "https://happyeconews.com/feed/",
-   "error": "URLError: <urlopen error timed out>"
-  }
- ],
+ "errors": [],
  "bounty": {
   "id": 1627,
   "url": "https://poidh.xyz/base/bounty/1627"
