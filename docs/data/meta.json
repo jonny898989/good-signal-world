@@ -1,6 +1,6 @@
 {
- "built_at": "2026-12-30T06:19:01+00:00",
- "built_ts": 1798611541,
+ "built_at": "2026-12-30T16:58:59+00:00",
+ "built_ts": 1798649939,
  "sources": [
   {
    "key": "goodnewsnetwork",
@@ -48,19 +48,13 @@
    "home": "https://goodnewspilipinas.com/"
   }
  ],
- "raw_count": 260,
+ "raw_count": 270,
  "kept_count": 80,
  "dropped": {
   "bait": 0,
   "duplicate": 8
  },
- "errors": [
-  {
-   "source": "goodnewspilipinas",
-   "feed": "https://goodnewspilipinas.com/feed/",
-   "error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
-  }
- ],
+ "errors": [],
  "bounty": {
   "id": 1627,
   "url": "https://poidh.xyz/base/bounty/1627"
