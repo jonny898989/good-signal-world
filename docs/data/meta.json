@@ -1,6 +1,6 @@
 {
- "built_at": "2027-01-01T17:21:43+00:00",
- "built_ts": 1798824103,
+ "built_at": "2027-01-01T23:34:21+00:00",
+ "built_ts": 1798846461,
  "sources": [
   {
    "key": "goodnewsnetwork",
@@ -52,7 +52,7 @@
  "kept_count": 80,
  "dropped": {
   "bait": 0,
-  "duplicate": 8
+  "duplicate": 7
  },
  "errors": [],
  "bounty": {
